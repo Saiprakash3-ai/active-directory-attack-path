@@ -5,9 +5,9 @@ from __future__ import annotations
 import datetime as dt
 
 import pytest
-from tests import vectors
 
 from adap.exploit import kerberos as kb
+from tests import vectors
 
 TILL = dt.datetime(2026, 1, 2, 3, 4, 5, tzinfo=dt.UTC)
 REALM = "LAB.LOCAL"
