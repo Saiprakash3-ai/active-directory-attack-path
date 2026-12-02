@@ -1,5 +1,9 @@
 # Active Directory Attack Path
 
+[![CI](https://github.com/Saiprakash3-ai/active-directory-attack-path/actions/workflows/ci.yml/badge.svg)](https://github.com/Saiprakash3-ai/active-directory-attack-path/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Graph-based attack path intelligence, risk-aware remediation and lab-first
 exploitation research tooling for **on-premises Active Directory**.
 
