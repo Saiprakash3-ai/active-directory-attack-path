@@ -232,3 +232,13 @@ MIT. See [LICENSE](LICENSE).
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — module layout and data flow
 - [docs/RESEARCH.md](docs/RESEARCH.md) — the research this is built on and
   what it deliberately does not claim
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the ground rules. In short: no
+inline comments, annotate public functions, keep it read-only against
+directories, and pin any cryptographic encoding change to a regression
+vector.
+
+Security reports go through GitHub Security Advisories — see
+[SECURITY.md](SECURITY.md).
