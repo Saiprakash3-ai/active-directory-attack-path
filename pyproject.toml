@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "active-directory-attack-path"
+version = "0.1.0"
+description = "Hybrid graph-based Active Directory attack path intelligence, risk-aware remediation and authorized exploitation research tooling"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ADAP Contributors" }]
+keywords = ["active-directory", "attack-path", "graph-security", "bloodhound", "remediation"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Information Technology",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+]
+dependencies = [
+    "networkx>=3.2",
+    "numpy>=1.26",
+    "scikit-learn>=1.4",
+    "scipy>=1.11",
+    "fastapi>=0.110",
+    "uvicorn>=0.27",
+    "pydantic>=2.6",
+    "typer>=0.12",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+ldap = ["ldap3>=2.9"]
+crypto = ["pycryptodome>=3.20"]
+smb = ["impacket>=0.11"]
+ml = ["hdbscan>=0.8.33"]
+dev = ["pytest>=8.0", "pytest-cov>=5.0", "mypy>=1.9", "ruff>=0.4"]
+
+[project.scripts]
+adap = "adap.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/Saiprakash3-ai/active-directory-attack-path"
+Documentation = "https://github.com/Saiprakash3-ai/active-directory-attack-path/tree/main/docs"
+Issues = "https://github.com/Saiprakash3-ai/active-directory-attack-path/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+adap = ["py.typed", "data/*.json"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra --strict-markers"
+markers = [
+    "slow: long running tests",
+    "lab: tests that bind local sockets",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W", "C4", "SIM", "RUF"]
+ignore = ["E501", "B008", "RUF012"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = false
+disallow_untyped_defs = false
+packages = ["adap"]

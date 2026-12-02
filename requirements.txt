@@ -1,0 +1,14 @@
+networkx>=3.2
+numpy>=1.26
+scikit-learn>=1.4
+scipy>=1.11
+fastapi>=0.110
+uvicorn>=0.27
+pydantic>=2.6
+typer>=0.12
+rich>=13.0
+
+# optional extras
+ldap3>=2.9
+pycryptodome>=3.20
+hdbscan>=0.8.33

@@ -1,0 +1,454 @@
+{
+  "schema_version": "1.0",
+  "graph": {
+    "name": "lab-demo",
+    "domain": "lab.local",
+    "collected_at": "2026-09-27T00:00:00Z",
+    "source": "unknown",
+    "meta": {}
+  },
+  "nodes": [
+    {
+      "id": "u-alice",
+      "kind": "user",
+      "name": "alice@lab.local",
+      "domain": "lab.local",
+      "objectid": "",
+      "enabled": true,
+      "highvalue": false,
+      "properties": {
+        "samaccountname": "alice",
+        "serviceprincipalname": [],
+        "dontrequirepreauth": false
+      },
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "id": "u-bob",
+      "kind": "user",
+      "name": "bob@lab.local",
+      "domain": "lab.local",
+      "objectid": "",
+      "enabled": true,
+      "highvalue": false,
+      "properties": {
+        "samaccountname": "bob",
+        "serviceprincipalname": [],
+        "dontrequirepreauth": false
+      },
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "id": "u-carol",
+      "kind": "user",
+      "name": "carol@lab.local",
+      "domain": "lab.local",
+      "objectid": "",
+      "enabled": true,
+      "highvalue": false,
+      "properties": {
+        "samaccountname": "carol",
+        "serviceprincipalname": [],
+        "dontrequirepreauth": false
+      },
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "id": "u-dave",
+      "kind": "user",
+      "name": "dave@lab.local",
+      "domain": "lab.local",
+      "objectid": "",
+      "enabled": true,
+      "highvalue": false,
+      "properties": {
+        "samaccountname": "dave",
+        "serviceprincipalname": [],
+        "dontrequirepreauth": false
+      },
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "id": "u-service",
+      "kind": "user",
+      "name": "svc_backup@lab.local",
+      "domain": "lab.local",
+      "objectid": "",
+      "enabled": true,
+      "highvalue": true,
+      "properties": {
+        "samaccountname": "svc_backup",
+        "serviceprincipalname": [],
+        "dontrequirepreauth": true
+      },
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "id": "u-web",
+      "kind": "user",
+      "name": "svc_web@lab.local",
+      "domain": "lab.local",
+      "objectid": "",
+      "enabled": true,
+      "highvalue": true,
+      "properties": {
+        "samaccountname": "svc_web",
+        "serviceprincipalname": [
+          "http/web01.lab.local"
+        ],
+        "dontrequirepreauth": false
+      },
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "id": "u-krbtgt",
+      "kind": "user",
+      "name": "krbtgt@lab.local",
+      "domain": "lab.local",
+      "objectid": "",
+      "enabled": true,
+      "highvalue": true,
+      "properties": {
+        "samaccountname": "krbtgt",
+        "serviceprincipalname": [],
+        "dontrequirepreauth": false
+      },
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "id": "g-users",
+      "kind": "group",
+      "name": "domain users@lab.local",
+      "domain": "lab.local",
+      "objectid": "",
+      "enabled": true,
+      "highvalue": false,
+      "properties": {
+        "samaccountname": "domainusers"
+      },
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "id": "g-backup",
+      "kind": "group",
+      "name": "backup operators@lab.local",
+      "domain": "lab.local",
+      "objectid": "",
+      "enabled": true,
+      "highvalue": false,
+      "properties": {
+        "samaccountname": "backupoperators"
+      },
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "id": "g-service",
+      "kind": "group",
+      "name": "service accounts@lab.local",
+      "domain": "lab.local",
+      "objectid": "",
+      "enabled": true,
+      "highvalue": false,
+      "properties": {
+        "samaccountname": "serviceaccounts"
+      },
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "id": "g-admins",
+      "kind": "group",
+      "name": "domain admins@lab.local",
+      "domain": "lab.local",
+      "objectid": "",
+      "enabled": true,
+      "highvalue": true,
+      "properties": {
+        "samaccountname": "domainadmins"
+      },
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "id": "c-web01",
+      "kind": "computer",
+      "name": "web01.lab.local",
+      "domain": "lab.local",
+      "objectid": "",
+      "enabled": true,
+      "highvalue": false,
+      "properties": {
+        "samaccountname": "web01$"
+      },
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "id": "c-dc01",
+      "kind": "computer",
+      "name": "dc01.lab.local",
+      "domain": "lab.local",
+      "objectid": "",
+      "enabled": true,
+      "highvalue": true,
+      "properties": {
+        "samaccountname": "dc01$"
+      },
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "id": "d-root",
+      "kind": "domain",
+      "name": "lab.local",
+      "domain": "lab.local",
+      "objectid": "",
+      "enabled": true,
+      "highvalue": true,
+      "properties": {
+        "distinguishedname": "DC=lab,DC=local"
+      },
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "id": "ou-servers",
+      "kind": "ou",
+      "name": "servers",
+      "domain": "lab.local",
+      "objectid": "",
+      "enabled": true,
+      "highvalue": false,
+      "properties": {
+        "distinguishedname": "OU=servers,DC=lab,DC=local"
+      },
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "id": "gpo-default",
+      "kind": "gpo",
+      "name": "Default Domain Policy",
+      "domain": "lab.local",
+      "objectid": "",
+      "enabled": true,
+      "highvalue": false,
+      "properties": {
+        "distinguishedname": "CN=Default Domain Policy,CN=System,DC=lab,DC=local"
+      },
+      "evidence": [],
+      "collected_at": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "u-alice",
+      "target": "g-users",
+      "kind": "MemberOf",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "u-bob",
+      "target": "g-users",
+      "kind": "MemberOf",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "u-carol",
+      "target": "g-backup",
+      "kind": "MemberOf",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "u-dave",
+      "target": "g-service",
+      "kind": "MemberOf",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "u-service",
+      "target": "g-service",
+      "kind": "MemberOf",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "u-web",
+      "target": "g-service",
+      "kind": "MemberOf",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "g-backup",
+      "target": "g-admins",
+      "kind": "MemberOf",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "g-users",
+      "target": "g-admins",
+      "kind": "MemberOf",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "g-admins",
+      "target": "d-root",
+      "kind": "DCSync",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "u-carol",
+      "target": "u-service",
+      "kind": "GenericAll",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "u-carol",
+      "target": "u-service",
+      "kind": "WriteSPN",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "u-dave",
+      "target": "u-web",
+      "kind": "ReadSPN",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "u-bob",
+      "target": "u-web",
+      "kind": "ReadSPN",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "u-bob",
+      "target": "c-web01",
+      "kind": "HasSession",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "u-alice",
+      "target": "c-dc01",
+      "kind": "CanRDP",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "u-alice",
+      "target": "d-root",
+      "kind": "DCSync",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "u-carol",
+      "target": "d-root",
+      "kind": "WriteDacl",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "u-dave",
+      "target": "d-root",
+      "kind": "WriteOwner",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "c-web01",
+      "target": "ou-servers",
+      "kind": "AppliedGPO",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "ou-servers",
+      "target": "gpo-default",
+      "kind": "AppliedGPO",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "u-web",
+      "target": "u-service",
+      "kind": "AllowedToDelegateTo",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "u-service",
+      "target": "c-dc01",
+      "kind": "HasSession",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "u-bob",
+      "target": "u-alice",
+      "kind": "HasSessionInPwCache",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "g-service",
+      "target": "u-web",
+      "kind": "GenericWrite",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    },
+    {
+      "source": "u-bob",
+      "target": "g-service",
+      "kind": "MemberOfDirect",
+      "properties": {},
+      "evidence": [],
+      "collected_at": null
+    }
+  ]
+}
