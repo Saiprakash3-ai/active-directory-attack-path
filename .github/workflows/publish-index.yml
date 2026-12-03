@@ -27,15 +27,7 @@ jobs:
         run: python -m build
 
       - name: Build the simple index
-        run: python scripts/build_simple_index.py dist docs/index
-
-      - name: Commit the index
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/index
-          git diff --staged --quiet || git commit -m "Update the package index"
-          git push origin HEAD:${{ github.ref_name }}
+        run: python scripts/build_simple_index.py dist docs/index active-directory-attack-path
 
       - name: Publish the index to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
