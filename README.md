@@ -255,6 +255,9 @@ PyPI. It authenticates with either mechanism, and you only need one:
 The `pypi` GitHub environment restricts deployments to the `main` branch and
 `v*` tags, so a workflow run from a fork cannot publish.
 
+See [docs/PUBLISHING.md](docs/PUBLISHING.md) for the full setup, including
+the trusted publisher registration and the troubleshooting notes.
+
 ## Scope and safety
 
 - The analysis engine is read-only. It reads a graph you collected.
@@ -273,6 +276,7 @@ MIT. See [LICENSE](LICENSE).
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — module layout and data flow
 - [docs/RESEARCH.md](docs/RESEARCH.md) — the research this is built on and
   what it deliberately does not claim
+- [docs/PUBLISHING.md](docs/PUBLISHING.md) — releasing to PyPI
 
 ## Contributing
 
