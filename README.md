@@ -50,9 +50,16 @@ python -m pip install -e .[dev]
 Or install a published build:
 
 ```bash
-# From a release asset (no index required)
+# From the package index served by GitHub Pages
+python -m pip install --extra-index-url https://saiprakash3-ai.github.io/active-directory-attack-path/ active-directory-attack-path
+
+# Or from a release asset (no index required)
 python -m pip install https://github.com/Saiprakash3-ai/active-directory-attack-path/releases/download/v0.1.0/active_directory_attack_path-0.1.0-py3-none-any.whl
 ```
+
+The index is a plain PEP 503 simple index, so `--extra-index-url` keeps
+PyPI available for the dependencies. `--index-url` on its own also resolves
+the project, but then the dependencies have to come from the index as well.
 
 Python 3.11 or newer. The core dependencies are `networkx`, `numpy`,
 `scikit-learn`, `scipy`, `fastapi`, `typer` and `rich`. `ldap3` is optional
@@ -254,6 +261,11 @@ PyPI. It authenticates with either mechanism, and you only need one:
 
 The `pypi` GitHub environment restricts deployments to the `main` branch and
 `v*` tags, so a workflow run from a fork cannot publish.
+
+The `Publish index` workflow also runs on every release. It rebuilds the
+distributions and republishes the PEP 503 simple index on GitHub Pages, so
+the project stays installable with `pip` whether or not the PyPI upload
+succeeds.
 
 See [docs/PUBLISHING.md](docs/PUBLISHING.md) for the full setup, including
 the trusted publisher registration and the troubleshooting notes.
