@@ -6,12 +6,15 @@ on:
   workflow_dispatch:
     inputs:
       repository:
-        description: TestPyPI repository to upload to.
+        description: Index to publish to.
         required: false
-        default: testpypi
+        default: pypi
+        type: choice
+        options: [pypi, testpypi]
 
 permissions:
   contents: read
+  id-token: write
 
 jobs:
   publish:
@@ -39,3 +42,7 @@ jobs:
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          password: ${{ secrets.PYPI_API_TOKEN }}
+          repository-url: ${{ inputs.repository == 'testpypi' && 'https://test.pypi.org/legacy/' || '' }}
+          attestations: ${{ secrets.PYPI_API_TOKEN == '' }}
