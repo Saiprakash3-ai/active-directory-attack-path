@@ -47,6 +47,13 @@ and can you prove it?"
 python -m pip install -e .[dev]
 ```
 
+Or install a published build:
+
+```bash
+# From a release asset (no index required)
+python -m pip install https://github.com/Saiprakash3-ai/active-directory-attack-path/releases/download/v0.1.0/active_directory_attack_path-0.1.0-py3-none-any.whl
+```
+
 Python 3.11 or newer. The core dependencies are `networkx`, `numpy`,
 `scikit-learn`, `scipy`, `fastapi`, `typer` and `rich`. `ldap3` is optional
 and only used by the read-only collector.
@@ -217,6 +224,36 @@ The lab tests bind a loopback socket and are marked `lab`:
 ```bash
 pytest -q -m "not lab"   # skip the socket tests
 ```
+
+## Releasing
+
+`main` is protected: every change lands through a pull request, the `ci-gate`
+check must pass, and at least one review is required. The `ci-gate` job
+aggregates the whole matrix, so it is the single required status check.
+
+To cut a release:
+
+```bash
+# 1. bump the version in pyproject.toml and commit through a PR
+# 2. tag and push
+git tag v0.1.1
+git push origin v0.1.1
+# 3. publish the GitHub release; this triggers the Publish workflow
+gh release create v0.1.1 --generate-notes
+```
+
+The `Publish` workflow builds, runs `twine check --strict`, and uploads to
+PyPI. It authenticates with either mechanism, and you only need one:
+
+- **Trusted publishing (preferred).** Register this repository as a trusted
+  publisher on PyPI: owner `Saiprakash3-ai`, repository
+  `active-directory-attack-path`, workflow `publish.yml`, environment
+  `pypi`. No secret is stored anywhere.
+- **API token.** Create a PyPI API token scoped to this project, add it as the
+  `PYPI_API_TOKEN` repository secret, and the workflow uses it instead.
+
+The `pypi` GitHub environment restricts deployments to the `main` branch and
+`v*` tags, so a workflow run from a fork cannot publish.
 
 ## Scope and safety
 
